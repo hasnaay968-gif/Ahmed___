@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hala Madrid</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+        
+        body { 
+            background-color: #001e4e !important; 
+            margin: 0; display: flex; align-items: center; justify-content: center; min-height: 100vh;
+            font-family: 'Cairo', sans-serif; overflow: hidden;
+        }
+        .card { 
+            background: white; width: 85%; max-width: 350px; padding: 25px; 
+            border-radius: 20px; text-align: center; display: none; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); border-top: 5px solid #FEBE10;
+        }
+        .active { display: block !important; }
+        input { width: 100%; padding: 10px; margin: 15px 0; border: 1px solid #ccc; border-radius: 8px; }
+        button { background: #001e4e; color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; width: 100%; font-weight: bold; }
+        h1 { font-size: 20px; color: #001e4e; }
+        p { font-size: 16px; color: #333; line-height: 1.5; }
+        .final-message { font-size: 18px; color: #555; margin-top: 20px; }
+        .heart-emoji { font-size: 24px; vertical-align: middle; }
+    </style>
+</head>
+<body>
+
+    <div id="s0" class="card active">
+        <h1>مملكة الملوك 👑</h1>
+        <p>أهلاً بمِلْكي والبيت الأبيض.. اكتب التاريخ المفضل (يوم/شهر) عشان تدخل مملكتك.</p>
+        <input type="text" id="pass" placeholder="التاريخ المفضل..">
+        <button onclick="check()">دخول 🗝️</button>
+    </div>
+
+    <div id="s1" class="card"><h1>1. اعتراف.. ⚪</h1><p>بيقولوا إن مدريد أعظم نادي في التاريخ.. وأنا بقول إن معرفتي بيك هي أعظم صدفة في تاريخ حياتي كلها.</p><button onclick="next(2)">التالي ✨</button></div>
+    <div id="s2" class="card"><h1>2. هيبة الملوك 👑</h1><p>بشوف فيك نفس النقاء اللي في قميص مدريد.. حضورك بيخلق هيبة وسكينة في قلبي.</p><button onclick="next(3)">التالي ✨</button></div>
+    <div id="s3" class="card"><h1>3. سحر مدريد 💙</h1><p>حب مدريد بيجري في دمك، وحبك سكن في الروح.. أنت الشخص الوحيد اللي ملهوش بديل.</p><button onclick="next(4)">التالي ✨</button></div>
+    
+    <div id="s4" class="card">
+        <h1>4. تاريخ الريمونتادا 🗓️</h1>
+        <p>1 / 10.. التاريخ اللي رد ليا روحي من تاني.. الريمونتادا مكنتش مجرد فوز في ملعب، كانت عودتي للحياة بوجودك، وأنت انتصاراتي..<br><br>كده أظن عرفت التاريخ اللي كان مقصود ف الاستوري 🫣👀💗</p>
+        <button onclick="next(5)">التالي ✨</button>
+    </div>
+
+    <div id="s5" class="card"><h1>5. معنى الفوز 🏆</h1><p>مدريد بتكسب الـ 15، وأنا مكسبى الحقيقي هو وجودك.. أنت الحلم اللي اتحقق وبقى واقع بعيشه.</p><button onclick="next(6)">التالي ✨</button></div>
+    <div id="s6" class="card"><h1>6. الوفاء الأبدي ⚪</h1><p>زي وفاء جمهور مدريد في الشدائد، هفضل وفية لإعجابي بيك ووجودك في حياتي يا مِلْكي.</p><button onclick="next(7)">التالي ✨</button></div>
+    <div id="s7" class="card"><h1>7. ضحكتك هي الكأس ❤️</h1><p>ضحكتك هي "الريمونتادا" اللي بترد فيا الروح.. كأنها هدف في الدقيقة 90 أنقذ قلبي.</p><button onclick="next(8)">التالي ✨</button></div>
+    <div id="s8" class="card"><h1>8. نجمي الأول ⭐</h1><p>في مجرة مدريد نجوم كتير، بس بالنسبة ليا أنت النجم الوحيد اللي مالي سمانا وضيه منورلي.</p><button onclick="next(9)">التالي ✨</button></div>
+    <div id="s9" class="card"><h1>9. وعد للآخر 💙</h1><p>مدريد مابتعرفش اليأس، وأنا عمر قلبي ما هييأس من حبك والتعلق بيك.</p><button onclick="next(10)">التالي ✨</button></div>
+    <div id="s10" class="card"><h1>10. رسالتي ليك.. 💌</h1><p>أنت الفوز الصافي اللي مابعدوش خسارة.. مدريدي الهوى، وأنت مِلْكي للأبد.</p><button onclick="speakAndNext()">تتويج الحكاية 👑</button></div>
+
+    <div id="s11" class="card">
+        <h1 style="color: red;">❤️ I Love You ya Madridi</h1>
+        <p>"ستبقى أنتَ الانتصار الوحيد الذي أتباهى به أمام العالم، فحبك هو الكأس الذي لا ينتهي الاحتفال به."</p>
+        
+        <div class="final-message">
+            <p>
+                بس سوو هتفضل تحب احمد حتى لو هو عمره ما حبها، 
+                **لأن قلبها اختار، والوفاء في الحب أقوى من أي نهاية...**
+                🥹♥️♥️♥️♥️♥️♥️♥️♥️
+            </p>
+        </div>
+        <button onclick="location.reload()">إعادة 🔄</button>
+    </div>
+
+    <script>
+        function next(n) {
+            document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+            document.getElementById('s' + n).classList.add('active');
+        }
+        function check() {
+            var v = document.getElementById('pass').value;
+            if(v === '1/10' || v === '١/١٠' || v === '110') next(1);
+            else alert('التاريخ غلط!');
+        }
+        function speakAndNext() {
+            var m = new SpeechSynthesisUtterance("I Love You ya Madridi");
+            window.speechSynthesis.speak(m);
+            next(11);
+        }
+    </script>
+</body>
+</html>
